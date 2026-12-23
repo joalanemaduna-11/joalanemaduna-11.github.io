@@ -1,43 +1,90 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Joalane Linah Maduna | ICT Communication Networks</title>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joalane Linah Maduna | ICT Communication Networks</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
-body { font-family: Arial, sans-serif; background: #0f172a; color: white; text-align: center; padding: 20px; margin: 0; }
-.card { background: #1e293b; padding: 25px; border-radius: 15px; margin: 20px auto; max-width: 720px; text-align: left; }
-h1 { color: #38bdf8; margin-bottom: 5px; font-size: 32px; }
-h2 { color: #38bdf8; margin-top: 0; }
-a { color: #38bdf8; font-weight: bold; text-decoration: none; }
-.tag { background: #38bdf8; color: #0f172a; padding: 5px 10px; border-radius: 20px; font-size: 13px; display: inline-block; margin: 3px; }
-.subtitle { color: #cbd5e1; }
-.badge { background: #f59e0b; color: #000; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; display: inline-block; margin: 3px; }
-.green { background: #22c55e; color: #000; }
-ul { line-height: 1.7; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Lato', Arial, sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: #fff; color: #333; line-height: 1.6; }
+a { text-decoration: none; }
+/* HEADER LIKE TREVOR */
+header { position: fixed; top: 0; left: 0; right: 0; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 100; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; }
+header b { font-size: 20px; color: #111; }
+header nav a { margin-left: 18px; color: #555; font-weight: 700; font-size: 14px; text-transform: uppercase; }
+header nav a:hover { color: #3498db; }
+/* LEAD / HERO */
+#lead { background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200'); background-size: cover; background-position: center; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; padding: 20px; }
+#lead h1 { font-size: 52px; font-weight: 900; letter-spacing: 1px; }
+#lead h2 { font-size: 22px; font-weight: 300; color: #3498db; margin: 10px 0 25px; }
+.btn { background: #3498db; color: white; padding: 12px 28px; border-radius: 30px; font-weight: 700; margin: 5px; display: inline-block; }
+.btn-white { background: white; color: #111; }
+.badge { background: #f1c40f; color: #000; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; margin-top: 15px; display: inline-block; }
+/* SECTIONS */
+section { padding: 80px 8%; max-width: 1100px; margin: auto; }
+.section-title { font-size: 32px; font-weight: 900; text-align: center; margin-bottom: 40px; position: relative; }
+.section-title:after { content: ''; width: 50px; height: 4px; background: #3498db; display: block; margin: 12px auto; }
+#about p { font-size: 17px; color: #555; text-align: center; max-width: 800px; margin: auto; }
+.gray { background: #f8f9fa; }
+/* EXPERIENCE TIMELINE LIKE TREVOR */
+.timeline { position: relative; max-width: 800px; margin: auto; }
+.timeline:before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 3px; background: #3498db; }
+.timeline-item { position: relative; margin: 0 0 35px 60px; background: white; border: 1px solid #eee; border-radius: 10px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.timeline-item:before { content: ''; position: absolute; left: -48px; top: 22px; width: 16px; height: 16px; background: #3498db; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 3px #3498db; }
+.timeline-item .date { color: #3498db; font-weight: 700; font-size: 13px; text-transform: uppercase; }
+.timeline-item h3 { font-size: 19px; margin: 5px 0 2px; }
+.timeline-item h4 { color: #777; font-weight: 400; margin-bottom: 8px; }
+.timeline-item ul { margin-left: 18px; color: #555; }
+/* EDUCATION */
+.edu { background: white; border: 1px solid #eee; border-radius: 10px; padding: 22px; margin-bottom: 18px; }
+.edu h3 { font-size: 19px; } .edu span { color: #3498db; font-weight: 700; font-size: 14px; }
+/* PROJECTS */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.project { background: white; border: 1px solid #eee; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.project img { width: 100%; height: 180px; object-fit: cover; }
+.project div { padding: 20px; }
+.project h3 { margin-bottom: 8px; } .project p { color: #555; font-size: 15px; }
+.project .tag { background: #eaf4ff; color: #3498db; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin: 3px 3px 0 0; }
+/* SKILLS */
+.skills { text-align: center; }
+.skills span { background: #eee; padding: 9px 16px; border-radius: 20px; display: inline-block; margin: 5px; font-weight: 700; font-size: 14px; }
+/* CONTACT */
+#contact { text-align: center; }
+footer { background: #111; color: #aaa; text-align: center; padding: 30px; font-size: 14px; }
+footer a { color: white; font-weight: 700; }
+@media(max-width:700px){ #lead h1{font-size:36px} .grid{grid-template-columns:1fr} header nav{display:none} }
 </style>
 </head>
 <body>
-<h1>Joalane Linah Maduna</h1>
-<p class="subtitle">ICT in Communication Networks Graduate | Network Engineering | Bethlehem, South Africa</p>
-<p><span class="badge">Best-Performing Student - Network Project Management III (2025)</span></p>
-<p><span class="badge green">Code C1 Driver's License</span> <span class="badge green">Willing to Relocate Anywhere in SA</span></p>
-<p><span class="tag">TCP/IP</span> <span class="tag">IPv4 & IPv6</span> <span class="tag">VLANs</span> <span class="tag">802.1Q Trunking</span> <span class="tag">Inter-VLAN Routing</span> <span class="tag">OSPF</span> <span class="tag">STP</span> <span class="tag">EtherChannel</span> <span class="tag">DHCP/DNS</span> <span class="tag">Cisco Packet Tracer</span> <span class="tag">Network Security</span></p>
 
-<div class="card">
-<h2>About Me</h2>
-<p>ICT in Communication Networks graduate holding a National Diploma and Advanced Diploma at Walter Sisulu University. Skilled in Network Administration, Cisco networking, network security, troubleshooting, IP addressing, routing and switching. Proven ability to translate complex technical concepts through academic experience as an Academic Tutor, simplifying networking and IT concepts for fellow students.</p>
-<p><b>Seeking a graduate opportunity in:</b> Network Engineering, Technical Support, Network Administration and Cybersecurity, with full flexibility to relocate within South Africa.</p>
+<header>
+<b>JOALANE LINAH MADUNA</b>
+<nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div id="lead">
+<h1>JOALANE LINAH MADUNA</h1>
+<h2>ICT in Communication Networks Graduate</h2>
+<p style="max-width:600px;color:#ddd">Network Engineering | Technical Support | Network Administration | Cybersecurity<br>South Africa • Code C1 Driver's License • Willing to Relocate Anywhere in SA</p>
+<br>
+<div><a class="btn" href="#projects">View My Projects</a> <a class="btn btn-white" href="mailto:joalanemaduna@gmail.com">Hire Me</a></div>
+<span class="badge">Best-Performing Student - Network Project Management III (2025)</span>
 </div>
 
-<div class="card">
-<h2>Education</h2>
-<p><b>Advanced Diploma in ICT in Communication Networks</b><br>Walter Sisulu University | 2026</p>
-<p><b>National Diploma in ICT in Communication Networks</b><br>Walter Sisulu University | 2022 – 2025</p>
-</div>
+<section id="about">
+<h2 class="section-title">About</h2>
+<p>ICT in Communication Networks graduate holding a National Diploma and Advanced Diploma at Walter Sisulu University. Skilled in Network Administration, Cisco networking, network security, troubleshooting, IP addressing, routing and switching. Proven ability to translate complex technical concepts through academic experience as an Academic Tutor, simplifying networking and IT concepts for fellow students. Seeking a graduate opportunity in Network Engineering, Technical Support, Network Administration and Cybersecurity, with full flexibility to relocate within South Africa.</p>
+</section>
 
-<div class="card">
-<h2>Work Experience</h2>
-<p><b>Peer Assistant Tutor – Network Security Concepts III</b><br>Walter Sisulu University | March 2026 – October 2026</p>
+<section id="experience" class="gray">
+<h2 class="section-title">Experience</h2>
+<div class="timeline">
+<div class="timeline-item">
+<span class="date">March 2026 – October 2026</span>
+<h3>Walter Sisulu University</h3>
+<h4>Peer Assistant Tutor – Network Security Concepts III</h4>
 <ul>
 <li>Planned learning materials and revision guides for 111 students.</li>
 <li>Facilitated tutorial lessons to reinforce lecturer content.</li>
@@ -45,49 +92,45 @@ ul { line-height: 1.7; }
 <li>Provided academic support and examination preparation.</li>
 </ul>
 </div>
-
-<div class="card">
-<h2>Academic Projects</h2>
-<p><b>1. Securing Enterprise Communication Using VLAN Segmentation (2026)</b><br>Designed and implemented a secure enterprise network using VLAN segmentation, inter-VLAN routing, and access control policies to improve network security, traffic isolation, and communication efficiency.</p>
-<p><b>2. Network Project Management (2026)</b><br>Planned, coordinated, and managed a network deployment project by applying project management methodologies, resource allocation, risk assessment, and stakeholder communication to ensure successful project delivery.</p>
-<p><b>3. Network Security Audit (2025)</b><br>Conducted a comprehensive security assessment of network infrastructure, identifying vulnerabilities, evaluating security controls, and recommending mitigation strategies to strengthen organizational cybersecurity.</p>
-<p><b>4. Network Infrastructure Design (2025)</b><br>Designed a scalable and reliable network infrastructure incorporating routing, switching, IP addressing, and redundancy solutions to support business operations and future growth.</p>
-<p><b>5. Small-Scale Network Configuration (2024)</b><br>Configured and tested a small-scale network environment using Cisco networking technologies, including VLANs, routing protocols, DHCP, and network troubleshooting to ensure connectivity and performance.</p>
-<p><b>6. Distributed Systems Analysis (2024)</b><br>Analyzed distributed computing architectures, system communication models, and performance considerations to evaluate scalability, fault tolerance, and resource management in networked environments.</p>
 </div>
+</section>
 
-<div class="card">
-<h2>Skills</h2>
-<p><b>Networking:</b> TCP/IP | IPv4 & IPv6 addressing | VLANs | 802.1Q trunking | Inter-VLAN Routing | Static Routing | Basic Switching Configurations | Cabling | OSPF | STP | WLAN concepts | DHCP/DNS | EtherChannel</p>
-<p><b>Network Security:</b> CIA Triad | SSH | Access Control | Network Segmentation | Port-security | Risk Assessment | Auditing</p>
-<p><b>Tools & Platforms:</b> Cisco Packet Tracer | MS Project | MS Office Suite</p>
-<p><b>Professional:</b> Problem-solving | Critical thinking | Communication | Teamwork | Leadership | Time management | Project management</p>
-</div>
+<section id="education">
+<h2 class="section-title">Education</h2>
+<div class="edu"><span>2026</span><h3>Advanced Diploma in ICT in Communication Networks</h3><p>Walter Sisulu University</p></div>
+<div class="edu"><span>2022 – 2025</span><h3>National Diploma in ICT in Communication Networks</h3><p>Walter Sisulu University</p></div>
+<div class="edu"><span>Certifications</span><h3>Cisco • IBM • Vodacom</h3><p>CCNA: Introduction to Networks • CCNA: Switching, Routing and Wireless Essentials • CCNA: IT Essentials • Introduction to Cybersecurity • Data Science Foundations (Level 1) – IBM • Code Like a Girl – Vodacom</p></div>
+</section>
 
-<div class="card">
-<h2>Certifications</h2>
-<ul>
-<li>CCNA: Introduction to Networks – Cisco Networking Academy</li>
-<li>CCNA: Switching, Routing and Wireless Essentials – Cisco Networking Academy</li>
-<li>CCNA: IT Essentials – Cisco Networking Academy</li>
-<li>Introduction to Cybersecurity – Cisco Networking Academy</li>
-<li>Data Science Foundations (Level 1) – IBM</li>
-<li>Code Like a Girl Programme – Vodacom</li>
-</ul>
+<section id="projects" class="gray">
+<h2 class="section-title">Projects</h2>
+<div class="grid">
+<div class="project"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800"><div><h3>Securing Enterprise Communication Using VLAN Segmentation (2026)</h3><p>Designed and implemented a secure enterprise network using VLAN segmentation, inter-VLAN routing, and access control policies to improve security, traffic isolation, and efficiency.</p><span class="tag">VLANs</span><span class="tag">802.1Q</span><span class="tag">Inter-VLAN Routing</span></div></div>
+<div class="project"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800"><div><h3>Network Security Audit (2025)</h3><p>Conducted a comprehensive security assessment, identified vulnerabilities, evaluated security controls, and recommended mitigation strategies.</p><span class="tag">Auditing</span><span class="tag">Risk Assessment</span><span class="tag">CIA Triad</span></div></div>
+<div class="project"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800"><div><h3>Network Infrastructure Design (2025)</h3><p>Designed a scalable and reliable network infrastructure with routing, switching, IP addressing, and redundancy to support business operations.</p><span class="tag">Design</span><span class="tag">MS Project</span><span class="tag">OSPF</span></div></div>
+<div class="project"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800"><div><h3>Network Project Management (2026)</h3><p>Planned and managed a network deployment project using project management methodologies, resource allocation, and stakeholder communication.</p><span class="tag">Project Management</span><span class="tag">WBS</span><span class="tag">Risk Register</span></div></div>
+<div class="project"><img src="https://images.unsplash.com/photo-1606904825846-1e9e1e0e0e0e?w=800"><div><h3>Small-Scale Network Configuration (2024)</h3><p>Configured and tested a small-scale network in Cisco Packet Tracer including VLANs, routing protocols, DHCP, and troubleshooting.</p><span class="tag">Packet Tracer</span><span class="tag">DHCP/DNS</span><span class="tag">STP</span></div></div>
+<div class="project"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800"><div><h3>Distributed Systems Analysis (2024)</h3><p>Analyzed distributed architectures, communication models, and performance to evaluate scalability and fault tolerance.</p><span class="tag">Distributed Systems</span><span class="tag">Scalability</span></div></div>
 </div>
+</section>
 
-<div class="card">
-<h2>Languages</h2>
-<p>English (Fluent) | Sesotho (Fluent) | isiZulu (Conversational) | isiXhosa (Conversational)</p>
+<section id="skills">
+<h2 class="section-title">Skills</h2>
+<div class="skills">
+<span>TCP/IP</span><span>IPv4 & IPv6</span><span>VLANs</span><span>802.1Q Trunking</span><span>Inter-VLAN Routing</span><span>Static Routing</span><span>OSPF</span><span>STP</span><span>EtherChannel</span><span>DHCP/DNS</span><span>Cabling</span><span>WLAN</span><span>SSH</span><span>Port-Security</span><span>Network Segmentation</span><span>Cisco Packet Tracer</span><span>MS Project</span>
 </div>
+</section>
 
-<div class="card">
-<h2>Contact</h2>
-<p>Email: <a href="mailto:joalanemaduna@gmail.com">joalanemaduna@gmail.com</a><br>
-Phone: <a href="tel:+27659251818">065 925 1818</a><br>
-GitHub: <a href="https://github.com/joalanemaduna-11">github.com/joalanemaduna-11</a><br>
-Location: South Africa | Code C1 Driver's License | References Available on Request</p>
-<p><a href="mailto:joalanemaduna@gmail.com">📩 Hire Me / Email Me</a></p>
-</div>
+<section id="contact" class="gray">
+<h2 class="section-title">Contact</h2>
+<p style="font-size:18px">Let's work together!</p><br>
+<p><b>Email:</b> <a href="mailto:joalanemaduna@gmail.com">joalanemaduna@gmail.com</a><br>
+<b>Phone:</b> <a href="tel:+27659251818">065 925 1818</a><br>
+<b>GitHub:</b> <a href="https://github.com/joalanemaduna-11">github.com/joalanemaduna-11</a><br>
+<b>Languages:</b> English (Fluent) | Sesotho (Fluent) | isiZulu (Conversational) | isiXhosa (Conversational)</p><br>
+<a class="btn" href="mailto:joalanemaduna@gmail.com">Email Me</a>
+</section>
+
+<footer>© 2026 Joalane Linah Maduna • Built with GitHub Pages • <a href="https://github.com/joalanemaduna-11">GitHub</a></footer>
 </body>
 </html>
